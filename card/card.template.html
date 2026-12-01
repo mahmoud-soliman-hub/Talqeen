@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Talqeen business card</title>
+<style>
+  /* Trim 90×55 mm, 3 mm bleed on every side → page 96×61 mm. Keep live content 4.5 mm inside the trim. */
+  @page { size: 96mm 61mm; margin: 0; }
+  @font-face { font-family: Thmanyah; font-weight: 300; src: url('../../brand/thmanyahseriftext-Light.otf'); }
+  @font-face { font-family: Thmanyah; font-weight: 700; src: url('../../brand/thmanyahseriftext-Bold.otf'); }
+  :root {
+    --bg: #FAF8F3; --ink: #3F4447; --ink-soft: #596064; --logo-grey: #727373;
+    --teal: #2DBBCE; --teal-deep: #1E93A6; --green: #A6D394; --green-deep: #6FAE62;
+    --gold: #B89A5E; --gold-soft: #D9C79E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: Thmanyah, serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .face { position: relative; width: 96mm; height: 61mm; overflow: hidden; background: var(--bg); page-break-after: always; break-after: page; }
+  .face:last-child { page-break-after: auto; break-after: auto; }
+  .abs { position: absolute; }
+  svg { display: block; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+
+  /* shared decoration */
+  .field { position: absolute; left: -4mm; width: 104mm; opacity: .11;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 55%); mask-image: linear-gradient(to bottom, transparent, #000 55%); }
+  .ribbon { position: absolute; left: 0; right: 0; bottom: 0; height: 4.6mm; background: linear-gradient(90deg, var(--green), var(--teal)); }
+  .icon { width: 3.2mm; height: 3.2mm; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── FRONT: the person ─────────────────────────────── */
+  .front .field { top: 26mm; }
+  .front .logo { right: 7.6mm; top: 7.4mm; height: 10.4mm; }
+  .front .logo svg { height: 100%; }
+  .front .who { right: 7.6mm; top: 23.2mm; width: 50mm; text-align: right; }
+  .front .name { font-weight: 700; font-size: 11.6pt; line-height: 1.35; white-space: nowrap; }
+  .front .role { font-weight: 300; font-size: 8.6pt; line-height: 1.5; color: var(--teal-deep); margin-top: .5mm; }
+  .front .rule { height: .55mm; width: 13mm; margin-top: 2mm; background: linear-gradient(270deg, var(--teal), var(--green)); }
+  .front .phone { display: flex; align-items: center; gap: 2.2mm; margin-top: 3.6mm; }
+  .front .chip.wa2 { background: rgba(166,211,148,.28); color: var(--green-deep); margin-right: -1mm; }
+  .front .chip .icon { width: 3.7mm; height: 3.7mm; }
+  .front .chip { width: 6mm; height: 6mm; border-radius: 50%; background: rgba(45,187,206,.12); color: var(--teal-deep); display: flex; align-items: center; justify-content: center; flex: none; }
+  .front .num { font-weight: 700; font-size: 11pt; letter-spacing: .35pt; line-height: 1; padding-top: .3mm; }
+  .front .num small { display: block; font-weight: 300; font-size: 5.6pt; letter-spacing: 0; color: var(--ink-soft); margin-bottom: .9mm; direction: rtl; text-align: right; }
+
+  .front .arch { left: 8mm; top: 7.6mm; width: 25mm; height: 39mm; }
+  .front .arch > svg { position: absolute; inset: 0; overflow: visible; }
+  .front .wa { left: 50%; top: 6.6mm; width: 6.6mm; height: 6.6mm; margin-left: -3.3mm; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .front .wa .icon { width: 4.1mm; height: 4.1mm; stroke-width: 1.45; }
+  .front .qr { left: 3mm; bottom: 3mm; width: 19mm; height: 19mm; }
+  .front .qr svg { width: 100%; height: 100%; shape-rendering: crispEdges; }
+  .front .scan { left: 4mm; top: 48mm; width: 33mm; text-align: center; font-weight: 300; font-size: 5.8pt; color: var(--ink-soft); white-space: nowrap; }
+
+  /* ── BACK: the association ─────────────────────────── */
+  .back .stack { left: 0; right: 0; top: 6.3mm; display: flex; flex-direction: column; align-items: center; }
+  .back .logo { height: 18.8mm; }
+  .back .logo svg { height: 100%; }
+  .back .region { display: flex; align-items: center; justify-content: center; gap: 2mm; margin-top: 1.5mm; font-weight: 700; font-size: 7.4pt; line-height: 1.3; color: var(--logo-grey); }
+  .back .region i { display: block; width: 6mm; height: .35mm; background: var(--green); }
+  .back .licence { margin-top: .5mm; font-weight: 300; font-size: 5.4pt; line-height: 1.3; color: var(--ink-soft); }
+  .back .divider { width: 46mm; margin-top: 1.5mm; }
+  .back .contacts { display: flex; align-items: center; justify-content: center; gap: 3mm; margin-top: 1.7mm; font-weight: 700; font-size: 6.9pt; line-height: 1; }
+  .back .contacts .item { display: flex; align-items: center; gap: 1.3mm; white-space: nowrap; direction: ltr; }
+  .back .contacts .icon { width: 3mm; height: 3mm; color: var(--teal-deep); }
+  .back .contacts .sep { width: .25mm; height: 3.4mm; background: var(--gold-soft); }
+  .back .contacts.social { margin-top: 2.1mm; font-size: 7.6pt; letter-spacing: .2pt; }
+  .back .contacts.social .item { gap: 1.1mm; }
+  .back .contacts.social .icon { width: 3.5mm; height: 3.5mm; color: var(--green-deep); }
+  .back .contacts.social .handle { margin-left: .7mm; padding-bottom: .2mm; }
+  .back .band { left: -1mm; width: 98mm; bottom: 4.6mm; }
+  .back .band svg { width: 100%; }
+  .back .foot { left: 0; right: 0; bottom: 0; height: 6.4mm; background: var(--teal); }
+  .back .field { top: 4mm; opacity: .07; -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%); mask-image: linear-gradient(to bottom, #000, transparent 70%); }
+
+  /* teal alternative */
+  .back.teal { background: linear-gradient(135deg, #1A8799 0%, var(--teal-deep) 40%, var(--teal) 100%); color: #fff; }
+  .back.teal .stack { top: 8.2mm; }
+  .back.teal .field { top: 22mm; opacity: .16; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%); mask-image: linear-gradient(to bottom, transparent, #000 60%); }
+  .back.teal .region, .back.teal .licence { color: #fff; }
+  .back.teal .licence { opacity: .85; }
+  .back.teal .contacts .icon, .back.teal .contacts.social .icon { color: #fff; }
+  .back.teal .contacts .sep { background: rgba(255,255,255,.5); }
+  .back.teal .divider { filter: brightness(0) invert(1); opacity: .85; }
+  .back.teal .ribbon { background: linear-gradient(90deg, var(--green), #D7EFC9); height: 4.2mm; }
+</style>
+</head>
+<body>
+{{FACES}}
+</body>
+</html>

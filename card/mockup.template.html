@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 2400px; height: 1500px; overflow: hidden; }
+  body { background: radial-gradient(ellipse 80% 70% at 42% 38%, #F7F4EC 0%, #ECE7DA 55%, #DCD5C4 100%); position: relative; }
+  .tex { position: absolute; left: -200px; top: 520px; width: 2800px; opacity: .10;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%); mask-image: linear-gradient(to bottom, transparent, #000 60%); }
+  .card { position: absolute; width: 1120px; height: 684px; background-size: cover; border-radius: 6px; }
+  .back { left: 150px; top: 120px; transform: rotate(-5deg); background-image: url('../out/{{BACK}}');
+    box-shadow: 0 2px 4px rgba(60,55,40,.18), 0 40px 70px -18px rgba(60,55,40,.38), 0 90px 140px -40px rgba(60,55,40,.28); }
+  .front { left: 1120px; top: 700px; transform: rotate(4deg); background-image: url('../out/card-front.png');
+    box-shadow: 0 2px 4px rgba(60,55,40,.2), 0 46px 80px -18px rgba(60,55,40,.45), 0 110px 160px -40px rgba(60,55,40,.32); }
+  .card::after { content: ''; position: absolute; inset: 0; border-radius: 6px;
+    background: linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 38%, rgba(0,0,0,.035) 100%); }
+</style></head>
+<body>
+  <img class="tex" src="../assets/field.svg" alt="">
+  <div class="card back"></div>
+  <div class="card front"></div>
+</body></html>
