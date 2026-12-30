@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Thmanyah; font-weight: 300; src: url('../../brand/thmanyahseriftext-Light.otf'); }
+  @font-face { font-family: Thmanyah; font-weight: 700; src: url('../../brand/thmanyahseriftext-Bold.otf'); }
+  :root { --bg:#FAF8F3; --ink:#3F4447; --soft:#596064; --teal:#2DBBCE; --teal-deep:#1E93A6; --night:#0F5F6E; --green:#A6D394; --green-deep:#6FAE62; --gold:#B89A5E; --gold-soft:#D9C79E; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: Thmanyah, serif; color: var(--ink); background: var(--bg); position: relative; }
+  .abs { position: absolute; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  svg { display: block; }
+  .ic { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* page texture */
+  .paper { inset: 0; background: url('../../video/public/img/bg-ivory-pattern.jpg') center/cover; opacity: .55; mix-blend-mode: multiply; }
+  .field { left: -40px; width: 1160px; top: 640px; opacity: .08; }
+
+  /* ── hero ── */
+  .hero { left: 0; top: 0; width: 1080px; height: 640px; overflow: hidden; }
+  .hero .ph1 { position: absolute; left: -90px; top: 118px; width: 980px; height: 551px; -webkit-mask-image: linear-gradient(to right, #000 48%, transparent 92%); mask-image: linear-gradient(to right, #000 48%, transparent 92%); }
+  .hero .ph2 { width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 78%, transparent 100%); }
+  .hero img.photo { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  .hero .wash { inset: 0; background: radial-gradient(circle 420px at 50% 150px, rgba(255,253,246,.9), rgba(255,253,246,0) 70%); }
+  .logo { left: 50%; top: 44px; height: 176px; transform: translateX(-50%); }
+  .logo svg { height: 100%; }
+  .region { left: 0; right: 0; top: 228px; display: flex; justify-content: center; align-items: center; gap: 16px; font-weight: 700; font-size: 26px; color: #727373; }
+  .region i { width: 54px; height: 2.5px; background: var(--green); display: block; }
+  .title { right: 72px; top: 288px; text-align: right; }
+  .title h1 { font-weight: 700; font-size: 108px; line-height: 1.14; color: var(--ink); letter-spacing: -1px; }
+  .title h1 b { color: var(--teal-deep); font-weight: 700; }
+  .title .rule { width: 190px; height: 6px; margin-top: 14px; background: linear-gradient(270deg, var(--teal), var(--green)); border-radius: 3px; }
+  .chip { right: 72px; top: 556px; display: flex; align-items: stretch; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 36px -20px rgba(15,95,110,.55); font-size: 31px; }
+  .chip .a { background: linear-gradient(135deg, var(--teal-deep), var(--night)); color: #fff; font-weight: 700; padding: 13px 30px 15px; }
+  .chip .b { background: #fff; color: var(--ink); font-weight: 700; padding: 13px 30px 15px; }
+
+  /* ── sections ── */
+  .sec-head { right: 72px; display: flex; align-items: center; gap: 18px; }
+  .sec-head .dia { width: 22px; height: 22px; background: var(--teal); transform: rotate(45deg); border-radius: 4px; box-shadow: -18px 18px 0 -5px var(--green); margin-left: 6px; }
+  .sec-head h2 { font-weight: 700; font-size: 44px; line-height: 1.2; }
+  .sec-head .line { height: 2px; width: 300px; background: linear-gradient(270deg, var(--gold-soft), rgba(217,199,158,0)); }
+  .card { background: #fff; border-radius: 28px; box-shadow: 0 30px 60px -38px rgba(30,70,80,.5); border: 1.5px solid rgba(184,154,94,.22); }
+  .lbl { font-weight: 300; font-size: 27px; color: var(--soft); line-height: 1.3; }
+  .num { font-weight: 700; line-height: 1; direction: ltr; unicode-bidi: isolate; }
+
+  /* beneficiaries */
+  .total { right: 72px; top: 746px; width: 318px; height: 276px; background: linear-gradient(150deg, var(--teal-deep), var(--night)); color: #fff; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  .total .num { font-size: 118px; }
+  .total .lbl { color: rgba(255,255,255,.9); font-size: 28px; margin-top: 10px; font-weight: 700; }
+  .total .band { position: absolute; left: -10px; right: -10px; bottom: -8px; opacity: .16; }
+  .total .ic { position: absolute; top: 18px; right: 20px; width: 40px; height: 40px; opacity: .8; }
+  .split { right: 414px; top: 746px; width: 594px; height: 276px; padding: 26px 34px; }
+  .split .row { display: flex; justify-content: space-between; align-items: flex-end; }
+  .split .who { display: flex; align-items: center; gap: 14px; }
+  .split .who .badge { width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .split .who .badge .ic { width: 36px; height: 36px; }
+  .split .who .num { font-size: 66px; }
+  .split .m .badge { background: rgba(45,187,206,.14); color: var(--teal-deep); } .split .m .num { color: var(--teal-deep); }
+  .split .f .badge { background: rgba(166,211,148,.3); color: var(--green-deep); } .split .f .num { color: var(--green-deep); }
+  .ratio { display: flex; height: 16px; border-radius: 8px; overflow: hidden; margin-top: 16px; direction: rtl; gap: 4px; }
+  .ratio .m { background: var(--teal); border-radius: 8px; } .ratio .f { background: var(--green); border-radius: 8px; }
+  .staff { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding-top: 18px; white-space: nowrap; font-size: 24.5px; gap: 9px; border-top: 1.5px dashed rgba(184,154,94,.45); font-size: 29px; }
+  .staff .ic { width: 38px; height: 38px; color: var(--gold); flex: none; }
+  .staff b { font-weight: 700; } .staff .n { font-weight: 700; font-size: 34px; line-height: 1; vertical-align: -3px; color: var(--ink); margin: 0 4px; }
+  .staff .sep { width: 2px; height: 30px; background: var(--gold-soft); margin: 0 3px; flex: none; }
+
+  /* achievement */
+  .kpi { top: 1130px; width: 456px; height: 158px; padding: 0 30px; display: flex; align-items: center; gap: 22px; }
+  .kpi .badge { width: 92px; height: 92px; border-radius: 26px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .kpi .badge .ic { width: 54px; height: 54px; }
+  .kpi .num { font-size: 76px; color: var(--ink); }
+  .kpi.k1 { right: 72px; } .kpi.k1 .badge { background: rgba(45,187,206,.14); color: var(--teal-deep); }
+  .kpi.k2 { right: 552px; } .kpi.k2 .badge { background: rgba(166,211,148,.3); color: var(--green-deep); }
+  .rates { right: 72px; top: 1308px; width: 936px; height: 204px; padding: 22px 34px; display: flex; gap: 34px; }
+  .rates .col { flex: 1; }
+  .rates .col h3 { font-weight: 700; font-size: 29px; margin-bottom: 12px; }
+  .rates .vsep { width: 1.5px; background: rgba(184,154,94,.35); }
+  .bar { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .bar .blabel { width: 86px; font-weight: 300; font-size: 25px; color: var(--soft); }
+  .bar .track { flex: 1; height: 20px; border-radius: 10px; background: #EEF1EE; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 10px; }
+  .bar .fill.soft { background: var(--green); } .bar .fill.strong { background: linear-gradient(270deg, var(--teal), var(--teal-deep)); }
+  .bar .bval { width: 98px; text-align: left; font-weight: 700; font-size: 31px; direction: ltr; }
+  .bar .bval small { font-size: 20px; font-weight: 300; margin-left: 2px; }
+  .up { left: 72px; top: 1060px; height: 58px; padding: 0 22px 2px 18px; border-radius: 29px; background: linear-gradient(135deg, var(--green-deep), #4F9A55); color: #fff; display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; box-shadow: 0 14px 26px -14px rgba(60,130,70,.8); }
+  .up .ic { width: 30px; height: 30px; stroke-width: 2; }
+  .up .num { font-size: 32px; }
+
+  /* quran impact (dark band) */
+  .impact { left: 0; top: 1540px; width: 1080px; height: 292px; overflow: hidden; color: #fff; }
+  .impact img.photo { position: absolute; left: 0; top: -150px; width: 1080px; opacity: .55; }
+  .impact .tint { inset: 0; background: linear-gradient(100deg, rgba(15,95,110,.97) 0%, rgba(22,125,142,.92) 55%, rgba(30,147,166,.80) 100%); }
+  .impact .band { left: -10px; width: 1100px; top: -22px; opacity: .13; }
+  .impact h2 { right: 72px; top: 26px; font-weight: 700; font-size: 40px; }
+  .impact .note { left: 72px; top: 36px; font-weight: 300; font-size: 22px; color: rgba(255,255,255,.88); display: flex; align-items: center; gap: 8px; }
+  .impact .note::before { content: ''; width: 10px; height: 10px; background: var(--green); transform: rotate(45deg); border-radius: 2px; display: block; }
+  .stats { left: 72px; right: 72px; top: 104px; display: flex; gap: 0; }
+  .stat { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+  .stat + .stat::before { content: ''; position: absolute; right: 0; top: 16px; bottom: 10px; width: 1.5px; background: rgba(255,255,255,.28); }
+  .stat .ic { width: 40px; height: 40px; color: var(--green); }
+  .stat .num { font-size: 62px; margin-top: 10px; }
+  .stat .lbl { color: rgba(255,255,255,.92); font-size: 25px; margin-top: 8px; }
+  .stat.key .num { color: #E9D9A8; font-size: 72px; margin-top: 2px; }
+  .stat.key .lbl { font-weight: 700; color: #fff; font-size: 21.5px; white-space: nowrap; }
+
+  /* footer */
+  .footer { left: 0; right: 0; top: 1832px; height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 72px 10px; font-weight: 700; font-size: 25px; direction: ltr; }
+  .footer .item { display: flex; align-items: center; gap: 10px; }
+  .footer .ic { width: 28px; height: 28px; color: var(--teal-deep); }
+  .footer .social .ic { color: var(--green-deep); }
+  .footer .mid { font-size: 23px; color: var(--soft); direction: rtl; }
+  .ribbon { left: 0; right: 0; bottom: 0; height: 12px; background: linear-gradient(90deg, var(--green), var(--teal)); }
+</style>
+</head>
+<body>
+  <div class="abs paper"></div>
+  <img class="abs field" src="../../card/assets/field.svg" alt="">
+
+  <div class="abs hero">
+    <div class="ph1"><div class="ph2"><img class="photo" src="../../video/public/img/01-quran-light.jpg" alt=""></div></div>
+    <div class="abs wash"></div>
+  </div>
+  <div class="abs logo">[[logo]]</div>
+  <p class="abs region"><i></i>[[region]]<i></i></p>
+  <div class="abs title">
+    <h1>[[title_a]]<br><b>[[title_b]]</b></h1>
+  </div>
+  <div class="abs chip"><span class="a">[[program]]</span><span class="b">[[period]]</span></div>
+
+  <!-- 1 -->
+  <div class="abs sec-head" style="top:672px"><span class="dia"></span><h2>المستفيدون والكادر</h2><span class="line"></span></div>
+  <div class="abs card total">
+    [[i_users]]
+    <span class="num">[[total]]</span>
+    <span class="lbl">إجمالي المستفيدين</span>
+    <div class="band">[[band]]</div>
+  </div>
+  <div class="abs card split">
+    <div class="row">
+      <div class="who m"><span class="badge">[[i_student]]</span><div><span class="lbl">الطلاب</span><br><span class="num">[[male]]</span></div></div>
+      <div class="who f"><div style="text-align:left"><span class="lbl">الطالبات</span><br><span class="num">[[female]]</span></div><span class="badge">[[i_student]]</span></div>
+    </div>
+    <div class="ratio"><div class="m" style="width:[[male_pct]]%"></div><div class="f" style="width:[[female_pct]]%"></div></div>
+    <div class="staff">[[i_teacher]]<b>الكادر التعليمي</b><span class="sep"></span><span>المعلمون <span class="n ltr">[[t_male]]</span></span><span class="sep"></span><span>المعلمات <span class="n ltr">[[t_female]]</span></span></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="abs sec-head" style="top:1058px"><span class="dia"></span><h2>الإنجاز الفعلي</h2><span class="line"></span></div>
+  <div class="abs up">[[i_growth]]<span>تحسّن إنجاز الدروس</span><span class="num">[[improve]]</span><span>نقطة</span></div>
+  <div class="abs card kpi k1"><span class="badge">[[i_book]]</span><div><span class="num">[[lessons]]</span><br><span class="lbl">درسًا منجزًا</span></div></div>
+  <div class="abs card kpi k2"><span class="badge">[[i_voice]]</span><div><span class="num">[[sessions]]</span><br><span class="lbl">حلقة تسميع منجزة</span></div></div>
+  <div class="abs card rates">
+    <div class="col"><h3>نسبة إنجاز الدروس</h3>[[bars_lessons]]</div>
+    <div class="vsep"></div>
+    <div class="col"><h3>نسبة إتمام التسميع</h3>[[bars_sessions]]</div>
+  </div>
+
+  <!-- 3 -->
+  <div class="abs impact">
+    <img class="photo" src="../../video/public/stock/s11-waqf.jpg" alt="">
+    <div class="abs tint"></div>
+    <div class="abs band">[[band]]</div>
+    <h2 class="abs">الأثر القرآني التقديري</h2>
+    <p class="abs note">[[note]]</p>
+    <div class="abs stats">
+      <div class="stat">[[i_page]]<span class="num">[[pages]]</span><span class="lbl">صفحة</span></div>
+      <div class="stat">[[i_ayah]]<span class="num">[[ayat]]</span><span class="lbl">آية تقديرية</span></div>
+      <div class="stat">[[i_juz]]<span class="num">[[ajza]]</span><span class="lbl">جزءًا</span></div>
+      <div class="stat key">[[i_book]]<span class="num">[[khatmat]]</span><span class="lbl">ما يعادل ختمات المصحف</span></div>
+    </div>
+  </div>
+
+  <div class="abs footer">
+    <span class="item social">[[i_social]]<span style="margin-left:4px">[[handle]]</span></span>
+    <span class="mid">جمعية تلقين لتعليم القرآن الكريم</span>
+    <span class="item">[[i_globe]]<span>[[website]]</span></span>
+  </div>
+  <div class="abs ribbon"></div>
+</body>
+</html>
