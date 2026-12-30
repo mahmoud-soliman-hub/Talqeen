@@ -47,11 +47,12 @@ def bar(label, value, cls):
             f'<span class="bval ltr">{value}<small>%</small></span></div>')
 
 
-def html():
+def html(dark=False, a4=False):
     b, a, q = D['beneficiaries'], D['achievement'], D['impact']
     male_pct = round(b['male_students'] / b['total'] * 100, 1)
     vals = {
-        'logo': asset('logo-vertical'), 'logo_h': asset('logo-horizontal'), 'band': asset('band-white'),
+        'logo': asset('logo-vertical-white' if dark else 'logo-vertical'), 'body_class': ' '.join(c for c, on in [('dark', dark), ('a4', a4)] if on),
+        'hero_img': 'stock/s11-waqf.jpg' if dark else 'img/01-quran-light.jpg', 'logo_h': asset('logo-horizontal'), 'band': asset('band-white'),
         'title_a': D['title_a'], 'title_b': D['title_b'], 'program': D['program'], 'period': D['period'], 'region': D['region'],
         'div': divider(), 'div_w': divider(420, True),
         'total': b['total'], 'male': b['male_students'], 'female': b['female_students'], 'male_pct': male_pct, 'female_pct': round(100 - male_pct, 1),
@@ -73,19 +74,28 @@ def html():
     return out
 
 
-def main():
-    open('infographic/build/report.html', 'w', encoding='utf-8').write(html())
-    url = 'file://' + os.path.abspath('infographic/build/report.html')
-    png = 'infographic/out/talqeen-impact-oct-nov-2026-4k.png'
+def shot(name, w, **kw):
+    open(f'infographic/build/{name}.html', 'w', encoding='utf-8').write(html(**kw))
+    raw = f'infographic/build/{name}.png'
     subprocess.run([CHROME, '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=5000',
-                    f'--screenshot={png}', '--window-size=1080,1920', '--force-device-scale-factor=2', url],
-                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    im = Image.open(png).convert('RGB')
-    assert im.size == (2160, 3840), im.size
-    im.save(png, optimize=True)
-    im.save(png.replace('.png', '.jpg'), quality=95, subsampling=0)
-    im.resize((1080, 1920), Image.LANCZOS).save('infographic/build/preview.jpg', quality=90)
-    print(png, im.size)
+                    f'--screenshot={raw}', f'--window-size={w},1920', '--force-device-scale-factor=2',
+                    'file://' + os.path.abspath(f'infographic/build/{name}.html')], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return Image.open(raw).convert('RGB')
+
+
+def main():
+    for theme, dark in [('light', False), ('dark', True)]:
+        base = f'infographic/out/talqeen-impact-oct-nov-2026-{theme}'
+        im = shot(f'story-{theme}', 1080, dark=dark)
+        assert im.size == (2160, 3840), im.size
+        im.save(f'{base}-4k.png', optimize=True)
+        im.save(f'{base}-4k.jpg', quality=95, subsampling=0)
+        im.resize((1080, 1920), Image.LANCZOS).save(f'infographic/build/preview-{theme}.jpg', quality=90)
+        a4 = shot(f'a4-{theme}', 1358, dark=dark, a4=True).resize((2480, 3508), Image.LANCZOS)  # A4 at 300 dpi
+        a4.save(f'{base}-A4-300dpi.png', dpi=(300, 300), optimize=True)
+        a4.save(f'{base}-A4-print.pdf', resolution=300.0, quality=95)
+        a4.resize((1240, 1754), Image.LANCZOS).save(f'infographic/build/preview-a4-{theme}.jpg', quality=90)
+        print(base)
 
 
 if __name__ == '__main__':
