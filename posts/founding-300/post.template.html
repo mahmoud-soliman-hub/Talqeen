@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Thmanyah; font-weight: 300; src: url('../../../brand/thmanyahseriftext-Light.otf'); }
+  @font-face { font-family: Thmanyah; font-weight: 700; src: url('../../../brand/thmanyahseriftext-Bold.otf'); }
+  :root { --bg:#FAF8F3; --ink:#3F4447; --soft:#596064; --teal:#2DBBCE; --teal-deep:#1E93A6; --green:#A6D394; --green-deep:#6FAE62; --gold:#B89A5E; --gold-soft:#D9C79E; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: Thmanyah, serif; color: var(--ink); background: var(--bg); position: relative; }
+  .abs { position: absolute; }
+  svg { display: block; }
+  .ic { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; width: 28px; height: 28px; }
+  .paper { inset: 0; background: url('../../../video/public/img/bg-ivory-pattern.jpg') center/cover; opacity: .5; mix-blend-mode: multiply; }
+  .rays { inset: 0; background: url('../../../video/public/img/bg-light-rays.jpg') center/cover; opacity: .55; }
+  .glow { left: 50%; top: 700px; width: 1100px; height: 1100px; margin-left: -550px; border-radius: 50%; background: radial-gradient(circle, rgba(255,253,246,.95), rgba(255,253,246,0) 68%); }
+  .field { left: -40px; width: 1160px; top: 1290px; opacity: .10; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
+
+  .logo { left: 50%; top: 58px; height: 168px; transform: translateX(-50%); }
+  .logo svg { height: 100%; }
+  .region { left: 0; right: 0; top: 236px; display: flex; justify-content: center; align-items: center; gap: 16px; font-weight: 700; font-size: 25px; color: #727373; }
+  .region i { width: 54px; height: 2.5px; background: var(--green); display: block; }
+
+  .label { left: 0; right: 0; top: 322px; display: flex; justify-content: center; }
+  .label span { font-weight: 700; font-size: 30px; color: #fff; background: linear-gradient(135deg, var(--teal-deep), #0F5F6E); padding: 9px 34px 12px; border-radius: 30px; box-shadow: 0 16px 30px -18px rgba(15,95,110,.6); }
+  .head { left: 0; right: 0; top: 388px; text-align: center; }
+  .head h1 { font-weight: 700; font-size: 128px; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+  .head h1 b { color: var(--teal-deep); font-weight: 700; }
+  .head p { font-weight: 300; font-size: 44px; line-height: 1.3; color: var(--soft); margin-top: 2px; }
+  .head p b { font-weight: 700; color: var(--ink); }
+
+  .arch { left: 230px; top: 664px; width: 620px; height: 850px; }
+  .arch > svg { position: absolute; inset: 0; overflow: visible; filter: drop-shadow(0 40px 50px rgba(30,70,80,.16)); }
+  .arch img { position: absolute; left: 92px; top: 196px; width: 436px; mix-blend-mode: multiply; }
+
+  .years { left: 0; right: 0; top: 1556px; display: flex; justify-content: center; }
+  .msg { left: 0; right: 0; top: 1606px; text-align: center; }
+  .msg p { font-weight: 300; font-size: 39px; line-height: 1.55; color: var(--ink); }
+  .msg p b { font-weight: 700; color: var(--teal-deep); }
+
+  .band { left: -10px; width: 1100px; top: 1764px; opacity: .9; }
+  .foot { left: 0; right: 0; top: 1806px; height: 114px; background: var(--teal); }
+  .footer { left: 0; right: 0; top: 1826px; height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 72px; font-weight: 700; font-size: 25px; direction: ltr; color: #fff; }
+  .footer .item { display: flex; align-items: center; gap: 10px; }
+  .footer .mid { font-size: 23px; direction: rtl; }
+</style>
+</head>
+<body>
+  <div class="abs rays"></div>
+  <div class="abs paper"></div>
+  <div class="abs glow"></div>
+  <img class="abs field" src="../../../card/assets/field.svg" alt="">
+
+  <div class="abs logo">[[logo]]</div>
+  <p class="abs region"><i></i>بمنطقة تبوك<i></i></p>
+
+  <div class="abs label"><span>[[label]]</span></div>
+  <div class="abs head">
+    <h1>[[head_a]] <b>[[head_b]]</b></h1>
+    <p>[[sub]]</p>
+  </div>
+
+  <div class="abs arch">
+    [[arch]]
+    <img src="../assets/saudi-300-logo.png" alt="">
+  </div>
+
+  <div class="abs years">[[divider]]</div>
+  <div class="abs msg"><p>[[msg_a]]<br><b>[[msg_b]]</b></p></div>
+
+  <div class="abs foot"></div>
+  <div class="abs band">[[band]]</div>
+  <div class="abs footer">
+    <span class="item">[[i_social]]<span style="margin-left:4px">talqeeen</span></span>
+    <span class="mid">جمعية تلقين لتعليم القرآن الكريم</span>
+    <span class="item">[[i_globe]]<span>www.talqen.com</span></span>
+  </div>
+</body>
+</html>
