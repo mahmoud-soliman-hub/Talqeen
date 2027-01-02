@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Thmanyah; font-weight: 300; src: url('../../../brand/thmanyahseriftext-Light.otf'); }
+  @font-face { font-family: Thmanyah; font-weight: 700; src: url('../../../brand/thmanyahseriftext-Bold.otf'); }
+  :root { --bg:#FAF8F3; --ink:#3F4447; --soft:#596064; --teal:#2DBBCE; --teal-deep:#1E93A6; --night:#0F5F6E; --green:#A6D394; --green-deep:#6FAE62; --gold:#B89A5E; --gold-soft:#D9C79E;
+          --m: 72px; --cards-top: 928px; --cards-h: 344px; --feat-top: 1412px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: Thmanyah, serif; color: var(--ink); background: var(--bg); position: relative; }
+  .abs { position: absolute; }
+  svg { display: block; }
+  .ic { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* background: same as the previous posts */
+  .paper { inset: 0; background: url('../../../video/public/img/bg-ivory-pattern.jpg') center/cover; opacity: .5; mix-blend-mode: multiply; }
+  .rays { inset: 0; background: url('../../../video/public/img/bg-light-rays.jpg') center/cover; opacity: .55; }
+  .glow { left: 50%; top: 250px; width: 1100px; height: 1100px; margin-left: -550px; border-radius: 50%; background: radial-gradient(circle, rgba(255,253,246,.95), rgba(255,253,246,0) 68%); }
+
+  .logo { left: 50%; top: 58px; height: 168px; transform: translateX(-50%); }
+  .logo svg { height: 100%; }
+  .region { left: 0; right: 0; top: 236px; display: flex; justify-content: center; align-items: center; gap: 16px; font-weight: 700; font-size: 25px; color: #727373; }
+  .region i { width: 54px; height: 2.5px; background: var(--green); display: block; }
+
+  .label { left: 0; right: 0; top: 326px; display: flex; justify-content: center; }
+  .label span { font-weight: 700; font-size: 29px; color: #fff; background: linear-gradient(135deg, var(--teal-deep), var(--night)); padding: 9px 34px 12px; border-radius: 30px; box-shadow: 0 16px 30px -18px rgba(15,95,110,.6); }
+  .head { left: 0; right: 0; top: 398px; text-align: center; }
+  .head h1 { font-weight: 700; font-size: 132px; line-height: 1.2; color: var(--ink); }
+  .head h1 span { display: inline-block; white-space: nowrap; }
+  .head h1 .b { color: var(--teal-deep); }
+  .head p { font-weight: 300; font-size: 46px; line-height: 1.3; color: var(--soft); margin-top: 8px; }
+  .head p b { font-weight: 700; color: var(--ink); }
+
+  /* section headings and cards: same as the infographic */
+  .sec-head { right: var(--m); left: var(--m); display: flex; align-items: center; gap: 18px; }
+  .sec-head .dia { width: 22px; height: 22px; background: var(--teal); transform: rotate(45deg); border-radius: 4px; box-shadow: -18px 18px 0 -5px var(--green); margin-left: 14px; flex: none; }
+  .sec-head h2 { font-weight: 700; font-size: 44px; line-height: 1.2; white-space: nowrap; }
+  .sec-head .line { height: 2px; flex: 1; background: linear-gradient(270deg, var(--gold-soft), rgba(217,199,158,0)); }
+  .card { background: #fff; border-radius: 28px; box-shadow: 0 30px 60px -38px rgba(30,70,80,.5); border: 1.5px solid rgba(184,154,94,.22); }
+
+  .start { right: var(--m); top: var(--cards-top); width: 318px; height: var(--cards-h); background: linear-gradient(150deg, var(--teal-deep), var(--night)); color: #fff; border: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 14px; }
+  .start .l { font-weight: 700; font-size: 30px; line-height: 1.3; }
+  .start .n { font-weight: 700; font-size: 150px; line-height: 1; direction: ltr; margin-top: 2px; }
+  .start .m { font-weight: 700; font-size: 58px; line-height: 1.15; }
+  .start .band { position: absolute; left: -10px; right: -10px; bottom: -8px; opacity: .16; }
+  .info { right: calc(var(--m) + 342px); left: var(--m); top: var(--cards-top); height: var(--cards-h); padding: 0 32px; display: flex; flex-direction: column; justify-content: center; }
+  .row { display: flex; align-items: center; gap: 22px; }
+  .row + .row { margin-top: 16px; padding-top: 16px; border-top: 1.5px dashed rgba(184,154,94,.45); }
+  .row .badge { width: 66px; height: 66px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+  .row .badge .ic { width: 38px; height: 38px; }
+  .row.a .badge { background: rgba(45,187,206,.14); color: var(--teal-deep); } .row.b .badge { background: rgba(166,211,148,.3); color: var(--green-deep); }
+  .row .t span { display: block; font-weight: 300; font-size: 36px; line-height: 1.42; color: var(--soft); white-space: nowrap; }
+  .row .t b { font-weight: 700; color: var(--ink); }
+
+  .feats { right: var(--m); left: var(--m); top: var(--feat-top); display: grid; grid-template-columns: 1fr 1fr; gap: 20px 20px; }
+  .feat { height: 104px; padding: 0 20px; display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 24px; box-shadow: 0 26px 50px -36px rgba(30,70,80,.5); border: 1.5px solid rgba(184,154,94,.22); }
+  .feat .badge { width: 58px; height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center; flex: none; background: rgba(45,187,206,.14); color: var(--teal-deep); }
+  .feat:nth-child(4n+2) .badge, .feat:nth-child(4n+3) .badge { background: rgba(166,211,148,.3); color: var(--green-deep); }
+  .feat .badge .ic { width: 34px; height: 34px; }
+  .feat .t { font-weight: 700; font-size: 30px; line-height: 1.3; white-space: nowrap; }
+
+  .footer { left: 0; right: 0; top: 1822px; height: 86px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--m); font-weight: 700; font-size: 27px; direction: ltr; color: var(--ink); }
+  .footer::before { content: ''; position: absolute; left: var(--m); right: var(--m); top: 0; height: 1.5px; background: linear-gradient(90deg, rgba(217,199,158,0), var(--gold-soft) 18%, var(--gold-soft) 82%, rgba(217,199,158,0)); }
+  .footer .item { display: flex; align-items: center; gap: 10px; }
+  .footer .ic { width: 27px; height: 27px; color: var(--teal-deep); }
+  .footer .tel { font-size: 33px; } .footer .tel .ic { width: 31px; height: 31px; }
+  .ribbon { left: 0; right: 0; bottom: 0; height: 12px; background: linear-gradient(90deg, var(--green), var(--teal)); }
+</style>
+</head>
+<body>
+  <div class="abs rays"></div>
+  <div class="abs paper"></div>
+  <div class="abs glow"></div>
+
+  <div class="abs logo">[[logo]]</div>
+  <p class="abs region"><i></i>[[region]]<i></i></p>
+
+  <div class="abs label"><span>[[label]]</span></div>
+  <div class="abs head">
+    <h1><span class="a" id="l1">[[head_a]]</span><br><span class="b" id="l2">[[head_b]]</span></h1>
+    <p>[[sub]]</p>
+  </div>
+
+  <div class="abs sec-head" style="top:852px"><span class="dia"></span><h2>[[details_title]]</h2><span class="line"></span></div>
+  <div class="abs card start">
+    <span class="l">[[start_label]]</span><span class="n">[[start_day]]</span><span class="m">[[start_month]]</span>
+    <div class="band">[[band_w]]</div>
+  </div>
+  <div class="abs card info">
+    <div class="row a"><span class="badge">[[i_grades]]</span><div class="t">[[grades]]</div></div>
+    <div class="row b"><span class="badge">[[i_clock]]</span><div class="t">[[schedule]]</div></div>
+  </div>
+
+  <div class="abs sec-head" style="top:1336px"><span class="dia"></span><h2>[[features_title]]</h2><span class="line"></span></div>
+  <div class="abs feats">[[features]]</div>
+
+  <div class="abs footer">
+    <span class="item">[[i_social]]<span style="margin-left:4px">[[handle]]</span></span>
+    <span class="item tel">[[i_phone]]<span>[[phone]]</span></span>
+    <span class="item">[[i_globe]]<span>[[website]]</span></span>
+  </div>
+  <div class="abs ribbon"></div>
+<script>
+  // Two headline lines with the same width: kashida before the last letter of the narrower line, then a tiny scaleX to match exactly.
+  document.fonts.ready.then(() => {
+    const a = document.getElementById('l1'), b = document.getElementById('l2');
+    const w = e => e.getBoundingClientRect().width;
+    const [s, t] = w(a) < w(b) ? [a, b] : [b, a], txt = s.textContent, head = txt.slice(0, -1), tail = txt.slice(-1), target = w(t);
+    let n = 0;
+    while (n < 40) { s.textContent = head + 'ـ'.repeat(n + 1) + tail; if (w(s) > target) break; n++; }
+    s.textContent = head + 'ـ'.repeat(n) + tail;
+    s.style.transform = `scaleX(${target / w(s)})`;
+    document.body.dataset.kashida = n;
+  });
+</script>
+</body>
+</html>
